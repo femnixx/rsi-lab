@@ -9,12 +9,12 @@
 
 ```
 Last updated:    2026-12-03 by agent
-Current phase:   P0 — Scaffold and tooling
-Done:            P0.1–P0.9 complete; folder tree, backend+frontend package.json, docker-compose, .env/.gitignore, Express app with /api/health, errorHandler, AppError, Vite React app with router/apiFetch/Layout, ESLint+Prettier, Vitest+Supertest (1 test passing), AGENTS.md
-Not done:        P1–P10
+Current phase:   P1 — Database
+Done:            P0 complete; P1.1–P1.5 complete (migrations 001_init/002_materials, migrate.js with schema_migrations, seed.sql+seed.js fictional data, reset-test-db.js + test helpers, constraint tests). Backend: 4 tests passing.
+Not done:        P2–P10
 Current blocker: none
-Next action:     P1.1 create 001_init.sql and 002_materials.sql per DESCRIPTION §15.2
-Tests:           1 passed (backend health test)
+Next action:     P2.1 User, Student, Admin models
+Tests:           4 passed (backend)
 ```
 
 **MVP cut line:** P0 → P6. Everything after is improvement, in order.
@@ -45,7 +45,7 @@ Tests:           1 passed (backend health test)
 | Phase | Name | Status | Tasks done | Exit check passed |
 |---|---|---|---|---|
 | P0 | Scaffold and tooling | [x] | 9/9 | yes |
-| P1 | Database | [ ] | 0/5 | no |
+| P1 | Database | [x] | 5/5 | yes |
 | P2 | Auth and roles (UC-SP-01) | [ ] | 0/6 | no |
 | P3 | Registration (UC-SP-02, 03, 10–12) | [ ] | 0/5 | no |
 | P4 | Attendance check-in (UC-SP-04, 06) | [ ] | 0/5 | no |
@@ -73,11 +73,11 @@ Tests:           1 passed (backend health test)
 - [x] P0.9 `AGENTS.md` pointing at the five docs
 
 ### P1 — Database
-- [ ] P1.1 `001_init.sql`, `002_materials.sql` (DESCRIPTION §15.2)
-- [ ] P1.2 `migrate.js` with `schema_migrations`
-- [ ] P1.3 `seed.sql` + `seed.js` (fictional data)
-- [ ] P1.4 Test DB reset helper (separate test database)
-- [ ] P1.5 Constraint tests (unique registration, attendance 1:1, verified consistency)
+- [x] P1.1 `001_init.sql`, `002_materials.sql` (DESCRIPTION §15.2)
+- [x] P1.2 `migrate.js` with `schema_migrations`
+- [x] P1.3 `seed.sql` + `seed.js` (fictional data)
+- [x] P1.4 Test DB reset helper (separate test database)
+- [x] P1.5 Constraint tests (unique registration, attendance 1:1, verified consistency)
 
 ### P2 — Auth and roles (UC-SP-01 · AUTH-FR-01…03 · T-AUTH-01, 02)
 - [ ] P2.1 `User`, `Student`, `Admin` models
@@ -184,6 +184,7 @@ Tests:           1 passed (backend health test)
 |---|---|---|---|---|---|---|
 | 0 | | human | Analysis docs and this pack created | ready to start P0 | n/a | |
 | 1 | 2026-12-03 | agent | P0.1–P0.9 scaffold + tooling | exit check passed | 1 passed | /api/health 200, React page 200 |
+| 2 | 2026-12-03 | agent | P1.1–P1.5 database | exit check passed | 4 passed | migrate+seed OK, constraint tests pass |
 
 ---
 

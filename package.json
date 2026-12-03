@@ -1,0 +1,14 @@
+{
+  "name": "sikom-workshop-scripts",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "migrate": "node db/scripts/migrate.js",
+    "seed": "node db/scripts/seed.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "pg": "^8.13.1"
+  }
+}
