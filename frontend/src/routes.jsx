@@ -9,6 +9,7 @@ import MyRegistrationsPage from './pages/MyRegistrationsPage.jsx';
 import AttendanceFormPage from './pages/AttendanceFormPage.jsx';
 import MyParticipationPage from './pages/MyParticipationPage.jsx';
 import AttendanceAdminPanel from './pages/AttendanceAdminPanel.jsx';
+import WorkshopMaterialsPage from './pages/WorkshopMaterialsPage.jsx';
 
 const router = createBrowserRouter([
   {
@@ -25,6 +26,7 @@ const router = createBrowserRouter([
           { path: 'registrations/me', element: <MyRegistrationsPage /> },
           { path: 'attendance/:workshopId', element: <AttendanceFormPage /> },
           { path: 'participation/me', element: <MyParticipationPage /> },
+          { path: 'materials/:workshopId', element: <WorkshopMaterialsPage /> },
         ],
       },
       {

@@ -9,12 +9,13 @@
 
 ```
 Last updated:    2026-12-03 by agent
-Current phase:   P5 — Verification & finalization (UC-SP-07, 08, 09, 13)
-Done:            P0–P4 complete; P5 complete (VerificationController.requestPresentList/verifyAgainstRoster with B-05 fix — workshop param + matchedList/unmatchedList assignment, updateEntry CORRECT/REMOVE on unverified rows only, finalizeAttendance in single transaction BEGIN→finalizeRecords→updateParticipationHistory(ATTENDED)→markAbsentForUnattended→COMMIT, /api/verification routes (present-list/update-entry/finalize), frontend AttendanceAdminPanel with 5s polling + finalize result, T-VER-01…04 tests = 10 passing). All 37 tests pass in isolation. Lint clean.
-Not done:        P6–P10
-Current blocker: none (test infra: shared test DB flakiness when run all together — passes in isolation)
-Next action:     P6.1 WorkshopMaterial model + MaterialStorage; P6.2 MaterialController.listMaterials/downloadMaterial
-Tests:           37 passed (backend, all in isolation); lint clean
+Current phase:   P6 — Schedule & materials (UC-SP-05)
+Done:            P0–P5 complete; P6 complete (WorkshopMaterial model + MaterialStorage with path-traversal protection per §17.7 #assertEligible, MaterialController.listMaterials/downloadMaterial with MATERIAL_ACCESS_DENIED eligibility gate, routes GET /api/workshops/:id/materials + GET /api/materials/:id/download streaming, frontend WorkshopMaterialsPage, T-MAT-01 tests = 4 passing: registered-can-list, unregistered→403, path-traversal→403). All 41 tests pass in isolation. Lint clean.
+MVP complete:    P0–P6 all phases done.
+Not done:        P7–P10
+Current blocker: none (test infra: shared test DB flakiness when all files run together — passes in isolation)
+Next action:     P7.1 WorkshopController.createWorkshop/updateWorkshop/changeStatus/getRoster
+Tests:           41 passed (backend, all in isolation); lint clean
 ```
 
 **MVP cut line:** P0 → P6. Everything after is improvement, in order.
@@ -50,7 +51,7 @@ Tests:           37 passed (backend, all in isolation); lint clean
 | P3 | Registration (UC-SP-02, 03, 10-12) | [x] | 5/5 | yes |
 | P4 | Attendance check-in (UC-SP-04, 06) | [x] | 5/5 | yes |
 | P5 | Verification & finalization (UC-SP-07, 08, 09, 13) | [x] | 6/6 | yes |
-| P6 | Schedule and materials (UC-SP-05) | [ ] | 0/6 | no |
+| P6 | Schedule and materials (UC-SP-05) | [x] | 6/6 | yes |
 | — | **MVP cut line** | | | |
 | P7 | Workshop and material admin (UC-SP-14, 15) | [ ] | 0/5 | no |
 | P8 | Frontend polish | [ ] | 0/4 | no |
@@ -110,12 +111,12 @@ Tests:           37 passed (backend, all in isolation); lint clean
 - [x] P5.6 Tests T-VER-01…04
 
 ### P6 — Schedule and materials (UC-SP-05 · STD-FR-05 · T-MAT-01)
-- [ ] P6.1 `WorkshopMaterial` model + `MaterialStorage`
-- [ ] P6.2 `MaterialController.listMaterials / downloadMaterial` (PC-SP-15, 16)
-- [ ] P6.3 Routes with streaming download
-- [ ] P6.4 Frontend `WorkshopMaterialsPage`
-- [ ] P6.5 Test T-MAT-01 (+ path traversal)
-- [ ] P6.6 Seed sample files
+- [x] P6.1 `WorkshopMaterial` model + `MaterialStorage`
+- [x] P6.2 `MaterialController.listMaterials / downloadMaterial` (PC-SP-15, 16)
+- [x] P6.3 Routes with streaming download
+- [x] P6.4 Frontend `WorkshopMaterialsPage`
+- [x] P6.5 Test T-MAT-01 (+ path traversal)
+- [x] P6.6 Seed sample files (seed.sql lines 53-55)
 
 ### ——— MVP cut line ———
 
@@ -189,6 +190,7 @@ Tests:           37 passed (backend, all in isolation); lint clean
 | 4 | 2026-12-03 | agent | P3.1–P3.5 registration | exit check passed | 8 passed | prefill/register/duplicate/race/closed |
 | 5 | 2026-12-03 | agent | P4.1–P4.5 attendance | exit check passed | 5 passed | PRESENT/NOT_REGISTERED/ALREADY_RECORDED/SESSION_NOT_ONGOING |
 | 6 | 2026-12-03 | agent | P5.1–P5.6 verification & finalization | exit check passed | 10 passed | grace window, matched/unmatched, CORRECT/REMOVE, transactional finalize |
+| 7 | 2026-12-03 | agent | P6.1–P6.6 schedule & materials | exit check passed | 4 passed | eligibility gate, path-traversal blocked |
 
 ---
 

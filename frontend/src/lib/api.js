@@ -66,3 +66,12 @@ export function updateEntry(body, token) {
 export function finalizeAttendance(body, token) {
   return apiFetch('/api/verification/finalize', { method: 'POST', token, body });
 }
+
+// Materials API functions (§16.4)
+export function listMaterials(workshopId, token) {
+  return apiFetch(`/api/workshops/${workshopId}/materials`, { method: 'GET', token });
+}
+
+export function downloadMaterial(id) {
+  return `${window.location.origin}/api/materials/${id}/download`;
+}
