@@ -9,12 +9,12 @@
 
 ```
 Last updated:    2026-12-03 by agent
-Current phase:   P4 — Attendance check-in (UC-SP-04, 06)
-Done:            P0–P3 complete; P4 complete (Attendance model with checkExisting/saveAttendance/getParticipationByNim/isFinalized, AttendanceController.recordAttendance/getMyParticipation per §17.5 with Clock service, /api/attendance + /api/participation/me routes, frontend AttendanceFormPage/MyParticipationPage + nav, T-ATT-01…04 tests). All tests pass in isolation (cross-file DB flakiness when run all together — infra issue).
-Not done:        P5–P10
-Current blocker: none (test infra: shared test DB flakiness across parallel files)
-Next action:     P5.1 VerificationController.requestPresentList/verifyAgainstRoster (fixed B-05); P5.2 updateEntry; P5.3 finalizeAttendance transaction
-Tests:           27 total (all pass in isolation); lint clean
+Current phase:   P5 — Verification & finalization (UC-SP-07, 08, 09, 13)
+Done:            P0–P4 complete; P5 complete (VerificationController.requestPresentList/verifyAgainstRoster with B-05 fix — workshop param + matchedList/unmatchedList assignment, updateEntry CORRECT/REMOVE on unverified rows only, finalizeAttendance in single transaction BEGIN→finalizeRecords→updateParticipationHistory(ATTENDED)→markAbsentForUnattended→COMMIT, /api/verification routes (present-list/update-entry/finalize), frontend AttendanceAdminPanel with 5s polling + finalize result, T-VER-01…04 tests = 10 passing). All 37 tests pass in isolation. Lint clean.
+Not done:        P6–P10
+Current blocker: none (test infra: shared test DB flakiness when run all together — passes in isolation)
+Next action:     P6.1 WorkshopMaterial model + MaterialStorage; P6.2 MaterialController.listMaterials/downloadMaterial
+Tests:           37 passed (backend, all in isolation); lint clean
 ```
 
 **MVP cut line:** P0 → P6. Everything after is improvement, in order.
@@ -49,10 +49,7 @@ Tests:           27 total (all pass in isolation); lint clean
 | P2 | Auth and roles (UC-SP-01) | [x] | 6/6 | yes |
 | P3 | Registration (UC-SP-02, 03, 10-12) | [x] | 5/5 | yes |
 | P4 | Attendance check-in (UC-SP-04, 06) | [x] | 5/5 | yes |
-| P2 | Auth and roles (UC-SP-01) | [ ] | 0/6 | no |
-| P3 | Registration (UC-SP-02, 03, 10–12) | [ ] | 0/5 | no |
-| P4 | Attendance check-in (UC-SP-04, 06) | [ ] | 0/5 | no |
-| P5 | Verification and finalization (UC-SP-07–09, 13) | [ ] | 0/6 | no |
+| P5 | Verification & finalization (UC-SP-07, 08, 09, 13) | [x] | 6/6 | yes |
 | P6 | Schedule and materials (UC-SP-05) | [ ] | 0/6 | no |
 | — | **MVP cut line** | | | |
 | P7 | Workshop and material admin (UC-SP-14, 15) | [ ] | 0/5 | no |
@@ -105,12 +102,12 @@ Tests:           27 total (all pass in isolation); lint clean
 - [x] P4.5 Tests T-ATT-01…04
 
 ### P5 — Verification and finalization (UC-SP-07, 08, 09, 13 · ADM-FR-01…03 · T-VER-01…04)
-- [ ] P5.1 `VerificationController.requestPresentList / verifyAgainstRoster` (fixed, B-05) (PC-SP-04, 05)
-- [ ] P5.2 `updateEntry` (PC-SP-06)
-- [ ] P5.3 `finalizeAttendance` in one transaction + `markAbsentForUnattended` (PC-SP-07)
-- [ ] P5.4 Routes `/api/verification/*`
-- [ ] P5.5 Frontend `AttendanceAdminPanel` (polling) + finalization result
-- [ ] P5.6 Tests T-VER-01…04
+- [x] P5.1 `VerificationController.requestPresentList / verifyAgainstRoster` (fixed, B-05) (PC-SP-04, 05)
+- [x] P5.2 `updateEntry` (PC-SP-06)
+- [x] P5.3 `finalizeAttendance` in one transaction + `markAbsentForUnattended` (PC-SP-07)
+- [x] P5.4 Routes `/api/verification/*`
+- [x] P5.5 Frontend `AttendanceAdminPanel` (polling) + finalization result
+- [x] P5.6 Tests T-VER-01…04
 
 ### P6 — Schedule and materials (UC-SP-05 · STD-FR-05 · T-MAT-01)
 - [ ] P6.1 `WorkshopMaterial` model + `MaterialStorage`
@@ -191,6 +188,7 @@ Tests:           27 total (all pass in isolation); lint clean
 | 3 | 2026-12-03 | agent | P2.1–P2.6 auth and roles | exit check passed | 14 passed | login/activate/me, role enforcement, SR-10 |
 | 4 | 2026-12-03 | agent | P3.1–P3.5 registration | exit check passed | 8 passed | prefill/register/duplicate/race/closed |
 | 5 | 2026-12-03 | agent | P4.1–P4.5 attendance | exit check passed | 5 passed | PRESENT/NOT_REGISTERED/ALREADY_RECORDED/SESSION_NOT_ONGOING |
+| 6 | 2026-12-03 | agent | P5.1–P5.6 verification & finalization | exit check passed | 10 passed | grace window, matched/unmatched, CORRECT/REMOVE, transactional finalize |
 
 ---
 

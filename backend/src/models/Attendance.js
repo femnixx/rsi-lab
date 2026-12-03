@@ -54,7 +54,7 @@ export class Attendance {
 
   async finalizeRecords(workshopId, adminId, isVerified) {
     const { rows } = await this.pool.query(
-      `UPDATE Attendance SET isVerified = $3, verifiedBy = $4, verifiedAt = NOW()
+      `UPDATE Attendance SET isVerified = $3, verifiedBy = $2, verifiedAt = NOW()
        FROM Registration r
        WHERE Attendance.registrationId = r.id
          AND r.workshopId = $1

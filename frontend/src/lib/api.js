@@ -53,3 +53,16 @@ export function submitAttendance(body, token) {
 export function getMyParticipation(token) {
   return apiFetch('/api/attendance/participation/me', { method: 'GET', token });
 }
+
+// Verification API functions (§16.4) — admin only
+export function getPresentList(workshopId, token) {
+  return apiFetch(`/api/verification/present-list?workshopId=${workshopId}`, { method: 'GET', token });
+}
+
+export function updateEntry(body, token) {
+  return apiFetch('/api/verification/update-entry', { method: 'POST', token, body });
+}
+
+export function finalizeAttendance(body, token) {
+  return apiFetch('/api/verification/finalize', { method: 'POST', token, body });
+}

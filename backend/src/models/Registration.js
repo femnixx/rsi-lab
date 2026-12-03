@@ -63,7 +63,7 @@ export class Registration {
     const values = registrationIds.map((_, i) => `($${i * 2 + 1}, $${i * 2 + 2})`).join(', ');
     const params = registrationIds.flatMap(id => [id, status]);
     await this.pool.query(
-      `UPDATE Registration SET status = v.status FROM (VALUES ${values}) AS v(id, status) WHERE Registration.id = v.id`,
+      `UPDATE Registration SET status = v.status FROM (VALUES ${values}) AS v(id, status) WHERE Registration.id = v.id::int`,
       params
     );
     return registrationIds.length;

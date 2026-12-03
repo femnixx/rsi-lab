@@ -26,6 +26,9 @@ export async function seedReferenceData(pool = testPool) {
   await pool.query(
     'INSERT INTO Workshop (title, startTime, endTime, location, status) VALUES (\'Closed WS\',\'2026-11-20T01:00:00Z\',\'2026-11-20T09:00:00Z\',\'Lab B\',\'REGISTRATION_CLOSED\') ON CONFLICT (id) DO NOTHING'
   );
+  await pool.query(
+    'INSERT INTO Workshop (title, startTime, endTime, location, status) VALUES (\'Ended WS\',\'2026-11-15T01:00:00Z\',\'2026-11-15T09:00:00Z\',\'Lab D\',\'ENDED\') ON CONFLICT (id) DO NOTHING'
+  );
   const studentHash = await bcrypt.hash('Password123!', SALT_ROUNDS);
   const adminHash = await bcrypt.hash('Password123!', SALT_ROUNDS);
   await pool.query(

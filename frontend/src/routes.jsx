@@ -8,6 +8,7 @@ import RegistrationFormPage from './pages/RegistrationFormPage.jsx';
 import MyRegistrationsPage from './pages/MyRegistrationsPage.jsx';
 import AttendanceFormPage from './pages/AttendanceFormPage.jsx';
 import MyParticipationPage from './pages/MyParticipationPage.jsx';
+import AttendanceAdminPanel from './pages/AttendanceAdminPanel.jsx';
 
 const router = createBrowserRouter([
   {
@@ -24,6 +25,12 @@ const router = createBrowserRouter([
           { path: 'registrations/me', element: <MyRegistrationsPage /> },
           { path: 'attendance/:workshopId', element: <AttendanceFormPage /> },
           { path: 'participation/me', element: <MyParticipationPage /> },
+        ],
+      },
+      {
+        element: <RequireRole allowedRoles={['admin']} />,
+        children: [
+          { path: 'verify/:workshopId', element: <AttendanceAdminPanel /> },
         ],
       },
     ],
