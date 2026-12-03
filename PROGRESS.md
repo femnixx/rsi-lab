@@ -1,0 +1,198 @@
+# PROGRESS.md — sikom-workshop (SP)
+
+> Updated by the agent at the **end of every session**. If tokens run out, this file plus `BLOCKERS.md` is all the next session needs.
+> Legend: `[ ]` not started · `[~]` in progress · `[x]` done · `[!]` blocked (see `BLOCKERS.md`)
+
+---
+
+## SITREP (overwrite this block every session)
+
+```
+Last updated:    2026-12-03 by agent
+Current phase:   P0 — Scaffold and tooling
+Done:            P0.1–P0.9 complete; folder tree, backend+frontend package.json, docker-compose, .env/.gitignore, Express app with /api/health, errorHandler, AppError, Vite React app with router/apiFetch/Layout, ESLint+Prettier, Vitest+Supertest (1 test passing), AGENTS.md
+Not done:        P1–P10
+Current blocker: none
+Next action:     P1.1 create 001_init.sql and 002_materials.sql per DESCRIPTION §15.2
+Tests:           1 passed (backend health test)
+```
+
+**MVP cut line:** P0 → P6. Everything after is improvement, in order.
+
+---
+
+## Existing artifacts (from the reports, before coding)
+
+| Artifact | State | Where |
+|---|---|---|
+| User stories (SP) | [x] 7 stories in Modul I; 5 added in DESCRIPTION §6 | Modul I §1.1, DESCRIPTION §6 |
+| BPMN AS-IS / TO-BE V5, V6 | [x] drawn in Drive; swimlane drafts in DESCRIPTION §5 | Modul I §1.2 |
+| User / system requirements, SRS, NFR | [x] | Modul I §1.4–1.5, DESCRIPTION §8 |
+| Use case diagram + specs (UC-SP-02, 04, 09) | [x] other UCs specced in DESCRIPTION §7.3 | Modul III §3.1 |
+| Activity diagrams AD-SP-01…03 | [x] | Modul III §3.2 |
+| Sequence diagrams SD-SP-01…03 | [x] SD-SP-04…06 drafted in DESCRIPTION §11 | Modul III §3.3 |
+| Class diagrams CD-SP-01…03 | [x] route adapters and new classes missing (B-07) | Modul III §3.4 |
+| PDM | [!] out of sync with DDL (B-04) | Modul III §3.5 |
+| Pseudocode PC-SP-01…07 | [x] PC-SP-08…22 to be written | Modul III §3.6 |
+| DDL (5 tables) | [x] corrected version in DESCRIPTION §15.2 | Modul IV §4.1 |
+| Source code excerpts SC01–SC11, UI01–UI05 | [x] excerpts only, not a runnable project | Modul IV §4.2–4.3 |
+| Robustness diagrams | [ ] drafted in DESCRIPTION §10; draw for the report | — |
+
+---
+
+## Phase board
+
+| Phase | Name | Status | Tasks done | Exit check passed |
+|---|---|---|---|---|
+| P0 | Scaffold and tooling | [x] | 9/9 | yes |
+| P1 | Database | [ ] | 0/5 | no |
+| P2 | Auth and roles (UC-SP-01) | [ ] | 0/6 | no |
+| P3 | Registration (UC-SP-02, 03, 10–12) | [ ] | 0/5 | no |
+| P4 | Attendance check-in (UC-SP-04, 06) | [ ] | 0/5 | no |
+| P5 | Verification and finalization (UC-SP-07–09, 13) | [ ] | 0/6 | no |
+| P6 | Schedule and materials (UC-SP-05) | [ ] | 0/6 | no |
+| — | **MVP cut line** | | | |
+| P7 | Workshop and material admin (UC-SP-14, 15) | [ ] | 0/5 | no |
+| P8 | Frontend polish | [ ] | 0/4 | no |
+| P9 | Hardening | [ ] | 0/5 | no |
+| P10 | Docs sync and E2E | [ ] | 0/5 | no |
+
+---
+
+## Task checklist
+
+### P0 — Scaffold and tooling
+- [x] P0.1 Folder structure per DESCRIPTION §12.2
+- [x] P0.2 Backend and frontend `package.json`, ESM, scripts (`dev`, `test`, `lint`, `migrate`, `seed`)
+- [x] P0.3 `docker-compose.yml` (Postgres 16)
+- [x] P0.4 `.env.example`, `.gitignore`
+- [x] P0.5 Express app: `/api/health`, `errorHandler`, `AppError`
+- [x] P0.6 Vite React app: router, `apiFetch`, `Layout`
+- [x] P0.7 ESLint + Prettier
+- [x] P0.8 Vitest + Supertest with one passing test
+- [x] P0.9 `AGENTS.md` pointing at the five docs
+
+### P1 — Database
+- [ ] P1.1 `001_init.sql`, `002_materials.sql` (DESCRIPTION §15.2)
+- [ ] P1.2 `migrate.js` with `schema_migrations`
+- [ ] P1.3 `seed.sql` + `seed.js` (fictional data)
+- [ ] P1.4 Test DB reset helper (separate test database)
+- [ ] P1.5 Constraint tests (unique registration, attendance 1:1, verified consistency)
+
+### P2 — Auth and roles (UC-SP-01 · AUTH-FR-01…03 · T-AUTH-01, 02)
+- [ ] P2.1 `User`, `Student`, `Admin` models
+- [ ] P2.2 `AuthController.login / activate / me` (PC-SP-08…10)
+- [ ] P2.3 `requireAuth`, `requireRole`, `resolveStudent`, `resolveAdmin`
+- [ ] P2.4 Routes `/api/auth/*`
+- [ ] P2.5 Frontend `LoginPage`, `ActivateAccountPage`, auth context, `RequireRole`
+- [ ] P2.6 Tests T-AUTH-01, T-AUTH-02
+
+### P3 — Registration (UC-SP-02, 03, 10, 11, 12 · STD-FR-01…03, 06 · T-REG-01…05)
+- [ ] P3.1 `Workshop`, `Registration` models; `listWorkshops`, `getWorkshop`
+- [ ] P3.2 `RegistrationController.requestPrefill / processRegistration / getMyHistory` (PC-SP-01, 02, 13)
+- [ ] P3.3 Routes `/api/workshops`, `/api/registrations`
+- [ ] P3.4 Frontend `WorkshopListPage`, `RegistrationFormPage`, `MyRegistrationsPage`
+- [ ] P3.5 Tests T-REG-01…05
+
+### P4 — Attendance check-in (UC-SP-04, 06 · STD-FR-04, 07 · T-ATT-01…04)
+- [ ] P4.1 `Attendance` model
+- [ ] P4.2 `AttendanceController.recordAttendance / getMyParticipation` (PC-SP-03, 14)
+- [ ] P4.3 Routes `/api/attendance`, `/api/participation/me`
+- [ ] P4.4 Frontend `AttendanceFormPage`, `MyParticipationPage`
+- [ ] P4.5 Tests T-ATT-01…04
+
+### P5 — Verification and finalization (UC-SP-07, 08, 09, 13 · ADM-FR-01…03 · T-VER-01…04)
+- [ ] P5.1 `VerificationController.requestPresentList / verifyAgainstRoster` (fixed, B-05) (PC-SP-04, 05)
+- [ ] P5.2 `updateEntry` (PC-SP-06)
+- [ ] P5.3 `finalizeAttendance` in one transaction + `markAbsentForUnattended` (PC-SP-07)
+- [ ] P5.4 Routes `/api/verification/*`
+- [ ] P5.5 Frontend `AttendanceAdminPanel` (polling) + finalization result
+- [ ] P5.6 Tests T-VER-01…04
+
+### P6 — Schedule and materials (UC-SP-05 · STD-FR-05 · T-MAT-01)
+- [ ] P6.1 `WorkshopMaterial` model + `MaterialStorage`
+- [ ] P6.2 `MaterialController.listMaterials / downloadMaterial` (PC-SP-15, 16)
+- [ ] P6.3 Routes with streaming download
+- [ ] P6.4 Frontend `WorkshopMaterialsPage`
+- [ ] P6.5 Test T-MAT-01 (+ path traversal)
+- [ ] P6.6 Seed sample files
+
+### ——— MVP cut line ———
+
+### P7 — Workshop and material admin (UC-SP-14, 15 · ADM-FR-04, 05)
+- [ ] P7.1 `WorkshopController.createWorkshop / updateWorkshop / changeStatus / getRoster` (PC-SP-17…20)
+- [ ] P7.2 `uploadMaterial / deleteMaterial` (PC-SP-21, 22)
+- [ ] P7.3 Admin routes
+- [ ] P7.4 Frontend admin pages
+- [ ] P7.5 Tests for transitions and validation
+
+### P8 — Frontend polish (NFR-10, 15)
+- [ ] P8.1 Loading / empty / error states
+- [ ] P8.2 Mobile layout pass (375 px)
+- [ ] P8.3 Accessibility pass
+- [ ] P8.4 Error-code → message map
+
+### P9 — Hardening (NFR-08, 17)
+- [ ] P9.1 Rate limiting
+- [ ] P9.2 `helmet`, strict CORS
+- [ ] P9.3 Request id + masked logs
+- [ ] P9.4 Validation review on every route
+- [ ] P9.5 Production env checks
+
+### P10 — Docs sync and E2E (NFR-12, 14)
+- [ ] P10.1 T-E2E-01
+- [ ] P10.2 `docs/TRACEABILITY.md` with real paths and tests
+- [ ] P10.3 `docs/API.md`
+- [ ] P10.4 `docs/REPORT_DELTA.md` (new IDs to add to the report)
+- [ ] P10.5 Clean-clone run-through of `INSTRUCTIONS.md`
+
+---
+
+## Use case implementation status
+
+| UC | Name | Backend | Frontend | Tests | Phase |
+|---|---|---|---|---|---|
+| UC-SP-01 | Login | [ ] | [ ] | [ ] | P2 |
+| UC-SP-02 | Submit Workshop Registration | [ ] | [ ] | [ ] | P3 |
+| UC-SP-03 | View Registration History | [ ] | [ ] | [ ] | P3 |
+| UC-SP-04 | Submit Workshop Attendance | [ ] | [ ] | [ ] | P4 |
+| UC-SP-05 | View Schedule & Download Materials | [ ] | [ ] | [ ] | P6 |
+| UC-SP-06 | View Participation History | [ ] | [ ] | [ ] | P4 |
+| UC-SP-07 | Monitor Real-time Attendance | [ ] | [ ] | [ ] | P5 |
+| UC-SP-08 | Verify vs Roster | [ ] | [ ] | [ ] | P5 |
+| UC-SP-09 | Finalize Attendance List | [ ] | [ ] | [ ] | P5 |
+| UC-SP-10 | Validate NIM & Detect Duplicate | [ ] | n/a | [ ] | P3 |
+| UC-SP-11 | Show Registration Confirmation | n/a | [ ] | [ ] | P3 |
+| UC-SP-12 | Show Registration Error | n/a | [ ] | [ ] | P3 |
+| UC-SP-13 | Update Participation History | [ ] | n/a | [ ] | P5 |
+| UC-SP-14 | Manage Workshop | [ ] | [ ] | [ ] | P7 |
+| UC-SP-15 | Manage Workshop Materials | [ ] | [ ] | [ ] | P7 |
+
+---
+
+## Decision log (agent appends; mirrors resolved items in BLOCKERS.md)
+
+| Date | Decision | Reason | Ref |
+|---|---|---|---|
+| | | | |
+
+---
+
+## Session log (agent appends one row per session)
+
+| # | Date | Who | Phase / tasks | Result | Tests | Notes |
+|---|---|---|---|---|---|---|
+| 0 | | human | Analysis docs and this pack created | ready to start P0 | n/a | |
+| 1 | 2026-12-03 | agent | P0.1–P0.9 scaffold + tooling | exit check passed | 1 passed | /api/health 200, React page 200 |
+
+---
+
+## Definition of done checklist (project level)
+
+- [ ] T-E2E-01 passes
+- [ ] All **Must** requirements in DESCRIPTION §8 implemented and traced
+- [ ] `docs/TRACEABILITY.md` generated with real paths
+- [ ] `docs/REPORT_DELTA.md` lists new IDs for the report (PC-SP-08…22, SD-SP-04…06, UC-SP-14/15, US-SP-08…12)
+- [ ] Clean-clone setup works from `INSTRUCTIONS.md`
+- [ ] No open **blocking** items in `BLOCKERS.md`
+- [ ] No real student data anywhere in the repo
