@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "node --watch src/server.js",
-    "test": "vitest run",
+    "test": "NODE_ENV=test vitest run",
     "test:coverage": "vitest run --coverage",
     "lint": "eslint src test",
     "migrate": "node db/scripts/migrate.js",

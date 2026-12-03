@@ -2,6 +2,8 @@ import express from 'express';
 import 'express-async-errors';
 import { errorHandler } from './middleware/errorHandler.js';
 import authRoutes from './routes/auth.js';
+import workshopsRoutes from './routes/workshops.js';
+import registrationsRoutes from './routes/registrations.js';
 
 const app = express();
 app.use(express.json());
@@ -11,6 +13,8 @@ app.get('/api/health', (_req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/workshops', workshopsRoutes);
+app.use('/api/registrations', registrationsRoutes);
 
 app.use(errorHandler);
 

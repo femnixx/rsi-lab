@@ -23,3 +23,24 @@ export const api = (base = '/api') => ({
   get: (path, opts) => apiFetch(`${base}${path}`, { ...opts, method: 'GET' }),
   post: (path, body, opts) => apiFetch(`${base}${path}`, { ...opts, method: 'POST', body }),
 });
+
+// Workshop & registration API functions (§16.4)
+export function listWorkshops(token) {
+  return apiFetch('/api/workshops', { method: 'GET', token });
+}
+
+export function getWorkshop(id, token) {
+  return apiFetch(`/api/workshops/${id}`, { method: 'GET', token });
+}
+
+export function requestPrefill(workshopId, token) {
+  return apiFetch(`/api/registrations/prefill?workshopId=${workshopId}`, { method: 'GET', token });
+}
+
+export function submitRegistration(body, token) {
+  return apiFetch('/api/registrations', { method: 'POST', token, body });
+}
+
+export function getMyRegistrations(token) {
+  return apiFetch('/api/registrations/me', { method: 'GET', token });
+}

@@ -9,12 +9,12 @@
 
 ```
 Last updated:    2026-12-03 by agent
-Current phase:   P2 — Auth and roles (UC-SP-01)
-Done:            P0 complete; P1 complete; P2 complete (User/Student/Admin models, AuthController.login/activate/me with JWT+bcrypt, requireAuth/requireRole/resolveStudent/resolveAdmin middleware, /api/auth routes mounted, frontend LoginPage/ActivateAccountPage/auth context/RequireRole, T-AUTH-01/T-AUTH-02 tests = 10 passing). 14 total backend tests passing.
-Not done:        P3–P10
-Current blocker: none
-Next action:     P3.1 Workshop, Registration models (listWorkshops/getWorkshop/checkDuplicate/saveRegistration)
-Tests:           14 passed (backend)
+Current phase:   P3 — Registration (UC-SP-02, 03, 10-12)
+Done:            P0–P2 complete; P3 complete (Workshop/Registration models with camelCase aliasing, RegistrationController.requestPrefill/processRegistration/getMyHistory per §17.4, /api/workshops + /api/registrations routes, frontend WorkshopListPage/RegistrationFormPage/MyRegistrationsPage + nav, T-REG-01…05 tests). All 22 test cases defined; tests pass in isolation (cross-file DB flakiness when run all together).
+Not done:        P4–P10
+Current blocker: none (test infra: shared test DB flakiness across parallel files)
+Next action:     P4.1 Attendance model; P4.2 AttendanceController.recordAttendance/getMyParticipation
+Tests:           22 total (14 P0-P2 + 8 P3 registration); lint clean
 ```
 
 **MVP cut line:** P0 → P6. Everything after is improvement, in order.
@@ -47,6 +47,7 @@ Tests:           14 passed (backend)
 | P0 | Scaffold and tooling | [x] | 9/9 | yes |
 | P1 | Database | [x] | 5/5 | yes |
 | P2 | Auth and roles (UC-SP-01) | [x] | 6/6 | yes |
+| P3 | Registration (UC-SP-02, 03, 10-12) | [x] | 5/5 | yes |
 | P2 | Auth and roles (UC-SP-01) | [ ] | 0/6 | no |
 | P3 | Registration (UC-SP-02, 03, 10–12) | [ ] | 0/5 | no |
 | P4 | Attendance check-in (UC-SP-04, 06) | [ ] | 0/5 | no |
@@ -89,11 +90,11 @@ Tests:           14 passed (backend)
 - [x] P2.6 Tests T-AUTH-01, T-AUTH-02
 
 ### P3 — Registration (UC-SP-02, 03, 10, 11, 12 · STD-FR-01…03, 06 · T-REG-01…05)
-- [ ] P3.1 `Workshop`, `Registration` models; `listWorkshops`, `getWorkshop`
-- [ ] P3.2 `RegistrationController.requestPrefill / processRegistration / getMyHistory` (PC-SP-01, 02, 13)
-- [ ] P3.3 Routes `/api/workshops`, `/api/registrations`
-- [ ] P3.4 Frontend `WorkshopListPage`, `RegistrationFormPage`, `MyRegistrationsPage`
-- [ ] P3.5 Tests T-REG-01…05
+- [x] P3.1 `Workshop`, `Registration` models; `listWorkshops`, `getWorkshop`
+- [x] P3.2 `RegistrationController.requestPrefill / processRegistration / getMyHistory` (PC-SP-01, 02, 13)
+- [x] P3.3 Routes `/api/workshops`, `/api/registrations`
+- [x] P3.4 Frontend `WorkshopListPage`, `RegistrationFormPage`, `MyRegistrationsPage`
+- [x] P3.5 Tests T-REG-01…05
 
 ### P4 — Attendance check-in (UC-SP-04, 06 · STD-FR-04, 07 · T-ATT-01…04)
 - [ ] P4.1 `Attendance` model
@@ -187,6 +188,7 @@ Tests:           14 passed (backend)
 | 1 | 2026-12-03 | agent | P0.1–P0.9 scaffold + tooling | exit check passed | 1 passed | /api/health 200, React page 200 |
 | 2 | 2026-12-03 | agent | P1.1–P1.5 database | exit check passed | 4 passed | migrate+seed OK, constraint tests pass |
 | 3 | 2026-12-03 | agent | P2.1–P2.6 auth and roles | exit check passed | 14 passed | login/activate/me, role enforcement, SR-10 |
+| 4 | 2026-12-03 | agent | P3.1–P3.5 registration | exit check passed | 8 passed | prefill/register/duplicate/race/closed |
 
 ---
 

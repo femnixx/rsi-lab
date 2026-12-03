@@ -5,16 +5,6 @@ const TEST_URL = process.env.TEST_DATABASE_URL ?? 'postgres://postgres:postgres@
 
 export const testPool = createPool(TEST_URL);
 
-const TABLES = [
-  'Attendance',
-  'Registration',
-  'WorkshopMaterial',
-  'Workshop',
-  'Student',
-  'Admin',
-  'users',
-];
-
 const SALT_ROUNDS = 10;
 
 export async function seedReferenceData(pool = testPool) {
@@ -33,6 +23,9 @@ export async function seedReferenceData(pool = testPool) {
   await pool.query(
     'INSERT INTO Workshop (title, startTime, endTime, location, status) VALUES (\'Ongoing WS\',\'2026-12-05T01:00:00Z\',\'2026-12-05T09:00:00Z\',\'Lab C\',\'ONGOING\') ON CONFLICT (id) DO NOTHING'
   );
+  await pool.query(
+    'INSERT INTO Workshop (title, startTime, endTime, location, status) VALUES (\'Closed WS\',\'2026-11-20T01:00:00Z\',\'2026-11-20T09:00:00Z\',\'Lab B\',\'REGISTRATION_CLOSED\') ON CONFLICT (id) DO NOTHING'
+  );
   const studentHash = await bcrypt.hash('Password123!', SALT_ROUNDS);
   const adminHash = await bcrypt.hash('Password123!', SALT_ROUNDS);
   await pool.query(
@@ -46,9 +39,7 @@ export async function seedReferenceData(pool = testPool) {
 }
 
 export async function resetTables(pool = testPool) {
-  for (const table of TABLES) {
-    await pool.query(`DELETE FROM ${table}`);
-  }
+  await pool.query('TRUNCATE TABLE Attendance, Registration, WorkshopMaterial, Workshop, Student, Admin, users CASCADE');
 }
 
 export async function closeTestPool() {

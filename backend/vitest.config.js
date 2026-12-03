@@ -5,5 +5,13 @@ export default defineConfig({
     environment: 'node',
     include: ['test/**/*.test.js'],
     setupFiles: ['./vitest.setup.js'],
+    pool: 'threads',
+    poolOptions: {
+      threads: {
+        maxPoolSize: 1,
+        minPoolSize: 1,
+      },
+    },
+    isolate: true,
   },
 });
