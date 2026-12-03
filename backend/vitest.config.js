@@ -9,8 +9,10 @@ export default defineConfig({
     poolOptions: {
       threads: {
         maxPoolSize: 1,
-        minPoolSize: 1,
       },
+    },
+    sequence: {
+      concurrent: false,
     },
     isolate: true,
   },

@@ -6,6 +6,8 @@ import RequireRole from './components/RequireRole.jsx';
 import WorkshopListPage from './pages/WorkshopListPage.jsx';
 import RegistrationFormPage from './pages/RegistrationFormPage.jsx';
 import MyRegistrationsPage from './pages/MyRegistrationsPage.jsx';
+import AttendanceFormPage from './pages/AttendanceFormPage.jsx';
+import MyParticipationPage from './pages/MyParticipationPage.jsx';
 
 const router = createBrowserRouter([
   {
@@ -20,6 +22,8 @@ const router = createBrowserRouter([
           { path: '', element: <WorkshopListPage /> },
           { path: 'register', element: <RegistrationFormPage /> },
           { path: 'registrations/me', element: <MyRegistrationsPage /> },
+          { path: 'attendance/:workshopId', element: <AttendanceFormPage /> },
+          { path: 'participation/me', element: <MyParticipationPage /> },
         ],
       },
     ],

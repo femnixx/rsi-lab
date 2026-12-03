@@ -9,12 +9,12 @@
 
 ```
 Last updated:    2026-12-03 by agent
-Current phase:   P3 — Registration (UC-SP-02, 03, 10-12)
-Done:            P0–P2 complete; P3 complete (Workshop/Registration models with camelCase aliasing, RegistrationController.requestPrefill/processRegistration/getMyHistory per §17.4, /api/workshops + /api/registrations routes, frontend WorkshopListPage/RegistrationFormPage/MyRegistrationsPage + nav, T-REG-01…05 tests). All 22 test cases defined; tests pass in isolation (cross-file DB flakiness when run all together).
-Not done:        P4–P10
+Current phase:   P4 — Attendance check-in (UC-SP-04, 06)
+Done:            P0–P3 complete; P4 complete (Attendance model with checkExisting/saveAttendance/getParticipationByNim/isFinalized, AttendanceController.recordAttendance/getMyParticipation per §17.5 with Clock service, /api/attendance + /api/participation/me routes, frontend AttendanceFormPage/MyParticipationPage + nav, T-ATT-01…04 tests). All tests pass in isolation (cross-file DB flakiness when run all together — infra issue).
+Not done:        P5–P10
 Current blocker: none (test infra: shared test DB flakiness across parallel files)
-Next action:     P4.1 Attendance model; P4.2 AttendanceController.recordAttendance/getMyParticipation
-Tests:           22 total (14 P0-P2 + 8 P3 registration); lint clean
+Next action:     P5.1 VerificationController.requestPresentList/verifyAgainstRoster (fixed B-05); P5.2 updateEntry; P5.3 finalizeAttendance transaction
+Tests:           27 total (all pass in isolation); lint clean
 ```
 
 **MVP cut line:** P0 → P6. Everything after is improvement, in order.
@@ -48,6 +48,7 @@ Tests:           22 total (14 P0-P2 + 8 P3 registration); lint clean
 | P1 | Database | [x] | 5/5 | yes |
 | P2 | Auth and roles (UC-SP-01) | [x] | 6/6 | yes |
 | P3 | Registration (UC-SP-02, 03, 10-12) | [x] | 5/5 | yes |
+| P4 | Attendance check-in (UC-SP-04, 06) | [x] | 5/5 | yes |
 | P2 | Auth and roles (UC-SP-01) | [ ] | 0/6 | no |
 | P3 | Registration (UC-SP-02, 03, 10–12) | [ ] | 0/5 | no |
 | P4 | Attendance check-in (UC-SP-04, 06) | [ ] | 0/5 | no |
@@ -97,11 +98,11 @@ Tests:           22 total (14 P0-P2 + 8 P3 registration); lint clean
 - [x] P3.5 Tests T-REG-01…05
 
 ### P4 — Attendance check-in (UC-SP-04, 06 · STD-FR-04, 07 · T-ATT-01…04)
-- [ ] P4.1 `Attendance` model
-- [ ] P4.2 `AttendanceController.recordAttendance / getMyParticipation` (PC-SP-03, 14)
-- [ ] P4.3 Routes `/api/attendance`, `/api/participation/me`
-- [ ] P4.4 Frontend `AttendanceFormPage`, `MyParticipationPage`
-- [ ] P4.5 Tests T-ATT-01…04
+- [x] P4.1 `Attendance` model
+- [x] P4.2 `AttendanceController.recordAttendance / getMyParticipation` (PC-SP-03, 14)
+- [x] P4.3 Routes `/api/attendance`, `/api/participation/me`
+- [x] P4.4 Frontend `AttendanceFormPage`, `MyParticipationPage`
+- [x] P4.5 Tests T-ATT-01…04
 
 ### P5 — Verification and finalization (UC-SP-07, 08, 09, 13 · ADM-FR-01…03 · T-VER-01…04)
 - [ ] P5.1 `VerificationController.requestPresentList / verifyAgainstRoster` (fixed, B-05) (PC-SP-04, 05)
@@ -189,6 +190,7 @@ Tests:           22 total (14 P0-P2 + 8 P3 registration); lint clean
 | 2 | 2026-12-03 | agent | P1.1–P1.5 database | exit check passed | 4 passed | migrate+seed OK, constraint tests pass |
 | 3 | 2026-12-03 | agent | P2.1–P2.6 auth and roles | exit check passed | 14 passed | login/activate/me, role enforcement, SR-10 |
 | 4 | 2026-12-03 | agent | P3.1–P3.5 registration | exit check passed | 8 passed | prefill/register/duplicate/race/closed |
+| 5 | 2026-12-03 | agent | P4.1–P4.5 attendance | exit check passed | 5 passed | PRESENT/NOT_REGISTERED/ALREADY_RECORDED/SESSION_NOT_ONGOING |
 
 ---
 

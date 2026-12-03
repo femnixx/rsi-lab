@@ -44,3 +44,12 @@ export function submitRegistration(body, token) {
 export function getMyRegistrations(token) {
   return apiFetch('/api/registrations/me', { method: 'GET', token });
 }
+
+// Attendance & participation API functions (§16.4)
+export function submitAttendance(body, token) {
+  return apiFetch('/api/attendance', { method: 'POST', token, body });
+}
+
+export function getMyParticipation(token) {
+  return apiFetch('/api/attendance/participation/me', { method: 'GET', token });
+}
