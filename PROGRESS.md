@@ -9,12 +9,12 @@
 
 ```
 Last updated:    2026-12-03 by agent
-Current phase:   P1 — Database
-Done:            P0 complete; P1.1–P1.5 complete (migrations 001_init/002_materials, migrate.js with schema_migrations, seed.sql+seed.js fictional data, reset-test-db.js + test helpers, constraint tests). Backend: 4 tests passing.
-Not done:        P2–P10
+Current phase:   P2 — Auth and roles (UC-SP-01)
+Done:            P0 complete; P1 complete; P2 complete (User/Student/Admin models, AuthController.login/activate/me with JWT+bcrypt, requireAuth/requireRole/resolveStudent/resolveAdmin middleware, /api/auth routes mounted, frontend LoginPage/ActivateAccountPage/auth context/RequireRole, T-AUTH-01/T-AUTH-02 tests = 10 passing). 14 total backend tests passing.
+Not done:        P3–P10
 Current blocker: none
-Next action:     P2.1 User, Student, Admin models
-Tests:           4 passed (backend)
+Next action:     P3.1 Workshop, Registration models (listWorkshops/getWorkshop/checkDuplicate/saveRegistration)
+Tests:           14 passed (backend)
 ```
 
 **MVP cut line:** P0 → P6. Everything after is improvement, in order.
@@ -46,6 +46,7 @@ Tests:           4 passed (backend)
 |---|---|---|---|---|
 | P0 | Scaffold and tooling | [x] | 9/9 | yes |
 | P1 | Database | [x] | 5/5 | yes |
+| P2 | Auth and roles (UC-SP-01) | [x] | 6/6 | yes |
 | P2 | Auth and roles (UC-SP-01) | [ ] | 0/6 | no |
 | P3 | Registration (UC-SP-02, 03, 10–12) | [ ] | 0/5 | no |
 | P4 | Attendance check-in (UC-SP-04, 06) | [ ] | 0/5 | no |
@@ -80,12 +81,12 @@ Tests:           4 passed (backend)
 - [x] P1.5 Constraint tests (unique registration, attendance 1:1, verified consistency)
 
 ### P2 — Auth and roles (UC-SP-01 · AUTH-FR-01…03 · T-AUTH-01, 02)
-- [ ] P2.1 `User`, `Student`, `Admin` models
-- [ ] P2.2 `AuthController.login / activate / me` (PC-SP-08…10)
-- [ ] P2.3 `requireAuth`, `requireRole`, `resolveStudent`, `resolveAdmin`
-- [ ] P2.4 Routes `/api/auth/*`
-- [ ] P2.5 Frontend `LoginPage`, `ActivateAccountPage`, auth context, `RequireRole`
-- [ ] P2.6 Tests T-AUTH-01, T-AUTH-02
+- [x] P2.1 `User`, `Student`, `Admin` models
+- [x] P2.2 `AuthController.login / activate / me` (PC-SP-08…10)
+- [x] P2.3 `requireAuth`, `requireRole`, `resolveStudent`, `resolveAdmin`
+- [x] P2.4 Routes `/api/auth/*`
+- [x] P2.5 Frontend `LoginPage`, `ActivateAccountPage`, auth context, `RequireRole`
+- [x] P2.6 Tests T-AUTH-01, T-AUTH-02
 
 ### P3 — Registration (UC-SP-02, 03, 10, 11, 12 · STD-FR-01…03, 06 · T-REG-01…05)
 - [ ] P3.1 `Workshop`, `Registration` models; `listWorkshops`, `getWorkshop`
@@ -185,6 +186,7 @@ Tests:           4 passed (backend)
 | 0 | | human | Analysis docs and this pack created | ready to start P0 | n/a | |
 | 1 | 2026-12-03 | agent | P0.1–P0.9 scaffold + tooling | exit check passed | 1 passed | /api/health 200, React page 200 |
 | 2 | 2026-12-03 | agent | P1.1–P1.5 database | exit check passed | 4 passed | migrate+seed OK, constraint tests pass |
+| 3 | 2026-12-03 | agent | P2.1–P2.6 auth and roles | exit check passed | 14 passed | login/activate/me, role enforcement, SR-10 |
 
 ---
 

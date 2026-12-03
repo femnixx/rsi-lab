@@ -9,7 +9,7 @@ for (const key of required) {
 }
 
 export const config = {
-  databaseUrl: process.env.DATABASE_URL,
+  databaseUrl: process.env.NODE_ENV === 'test' ? process.env.TEST_DATABASE_URL : process.env.DATABASE_URL,
   testDatabaseUrl: process.env.TEST_DATABASE_URL,
   jwtSecret: process.env.JWT_SECRET,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? '7d',

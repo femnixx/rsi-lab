@@ -5,10 +5,18 @@ const PG_UNIQUE_VIOLATION = '23505';
 const PG_CHECK_VIOLATION = '23514';
 
 async function insertFixture(pool) {
-  await pool.query('INSERT INTO Student (nim, fullName, email, studyProgram) VALUES (\'245160407141001\',\'Asep\',\'student1@student.example\',\'Informatika\')');
-  await pool.query('INSERT INTO Workshop (title, startTime, endTime, location, status) VALUES (\'WS\',\'2026-12-10T01:00:00Z\',\'2026-12-10T09:00:00Z\',\'Lab A\',\'REGISTRATION_OPEN\')');
-  const { rows } = await pool.query('INSERT INTO Registration (studentNim, workshopId, status) VALUES (\'245160407141001\',1,\'REGISTERED\') RETURNING id');
-  return rows[0].id;
+  await pool.query(
+    'INSERT INTO Student (nim, fullName, email, studyProgram) VALUES (\'245160407141001\',\'Asep\',\'student1@student.example\',\'Informatika\') ON CONFLICT (nim) DO NOTHING'
+  );
+  const { rows: wsRows } = await pool.query(
+    'INSERT INTO Workshop (title, startTime, endTime, location, status) VALUES (\'WS\',\'2026-12-10T01:00:00Z\',\'2026-12-10T09:00:00Z\',\'Lab A\',\'REGISTRATION_OPEN\') RETURNING id'
+  );
+  const workshopId = wsRows[0].id;
+  const { rows } = await pool.query(
+    'INSERT INTO Registration (studentNim, workshopId, status) VALUES ($1,$2,\'REGISTERED\') RETURNING id',
+    ['245160407141001', workshopId]
+  );
+  return { registrationId: rows[0].id, workshopId };
 }
 
 async function expectPgError(pool, fn, code) {
@@ -26,12 +34,13 @@ describe('database constraints', () => {
   });
 
   it('blocks duplicate registration for same student+workshop (UNIQUE)', async () => {
-    const registrationId = await insertFixture(testPool);
+    const { registrationId, workshopId } = await insertFixture(testPool);
     await expectPgError(
       testPool,
       () =>
         testPool.query(
-          'INSERT INTO Registration (studentNim, workshopId, status) VALUES (\'245160407141001\',1,\'REGISTERED\')'
+          'INSERT INTO Registration (studentNim, workshopId, status) VALUES ($1,$2,\'REGISTERED\')',
+          ['245160407141001', workshopId]
         ),
       PG_UNIQUE_VIOLATION
     );
@@ -43,7 +52,7 @@ describe('database constraints', () => {
   });
 
   it('enforces attendance 1:1 per registration (UNIQUE registrationId)', async () => {
-    const registrationId = await insertFixture(testPool);
+    const { registrationId } = await insertFixture(testPool);
     await testPool.query('INSERT INTO Attendance (registrationId, checkedInAt, status) VALUES ($1,NOW(),\'PRESENT\')', [
       registrationId,
     ]);
@@ -58,7 +67,7 @@ describe('database constraints', () => {
   });
 
   it('enforces verified consistency CHECK (isVerified<->verifiedBy/verifiedAt)', async () => {
-    const registrationId = await insertFixture(testPool);
+    const { registrationId } = await insertFixture(testPool);
     await expectPgError(
       testPool,
       () =>
