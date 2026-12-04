@@ -18,7 +18,7 @@ async function loginAs(email = ADMIN_EMAIL, password = PASSWORD) {
 }
 
 async function getWorkshopByStatus(pool, status) {
-  const { rows } = await pool.query('SELECT id FROM Workshop WHERE status = $1 LIMIT 1', [status]);
+  const { rows } = await pool.query("SELECT id FROM Workshop WHERE status = $1 LIMIT 1", [status]);
   expect(rows.length).toBeGreaterThan(0);
   return rows[0].id;
 }
@@ -171,7 +171,7 @@ describe('T-VER-03 UC-SP-09: finalize blocked by unmatched / not ended / already
     const wsId = await getWorkshopByStatus(testPool, 'ONGOING');
     await ensureRegistered(testPool, STUDENT_NIM, wsId);
     const res = await request(app)
-      .post('/api/verification/finalize')
+      .post(`/api/verification/${wsId}/finalize`)
       .set('Authorization', `Bearer ${token}`)
       .send({ workshopId: wsId });
     expect(res.status).toBe(409);
@@ -188,7 +188,7 @@ describe('T-VER-03 UC-SP-09: finalize blocked by unmatched / not ended / already
       [regId, adminId]
     );
     const res = await request(app)
-      .post('/api/verification/finalize')
+      .post(`/api/verification/${wsId}/finalize`)
       .set('Authorization', `Bearer ${token}`)
       .send({ workshopId: wsId });
     expect(res.status).toBe(409);
@@ -217,10 +217,8 @@ describe('T-VER-04 UC-SP-09/13: finalize writes verifiedBy/At and sets ATTENDED/
       [regId, withinWindow]
     );
 
-    const adminId = await getAdminId(testPool);
-
     const res = await request(app)
-      .post('/api/verification/finalize')
+      .post(`/api/verification/${wsId}/finalize`)
       .set('Authorization', `Bearer ${token}`)
       .send({ workshopId: wsId });
     expect(res.status).toBe(200);
@@ -231,6 +229,7 @@ describe('T-VER-04 UC-SP-09/13: finalize writes verifiedBy/At and sets ATTENDED/
       [regId]
     );
     expect(attRows[0].isVerified).toBe(true);
+    const adminId = await getAdminId(testPool);
     expect(attRows[0].verifiedBy).toBe(adminId);
     expect(attRows[0].verifiedAt).toBeDefined();
 
@@ -257,13 +256,13 @@ describe('T-VER-04 UC-SP-09/13: finalize writes verifiedBy/At and sets ATTENDED/
     );
 
     const first = await request(app)
-      .post('/api/verification/finalize')
+      .post(`/api/verification/${wsId}/finalize`)
       .set('Authorization', `Bearer ${token}`)
       .send({ workshopId: wsId });
     expect(first.status).toBe(200);
 
     const second = await request(app)
-      .post('/api/verification/finalize')
+      .post(`/api/verification/${wsId}/finalize`)
       .set('Authorization', `Bearer ${token}`)
       .send({ workshopId: wsId });
     expect(second.status).toBe(409);

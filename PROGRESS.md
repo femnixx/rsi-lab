@@ -9,11 +9,11 @@
 
 ```
 Last updated:    2026-12-04 by agent
-Current phase:   P8 — Frontend polish (NFR-10, 15)
-Done:            P0–P7 complete; P8 complete (all pages have loading/empty/error states, mobile-first responsive design with sm: prefixes for 375px+ viewports, accessibility with htmlFor/id label pairing, focus-visible rings, role="alert"/status, centralized ERROR_MESSAGES map in src/lib/errorMessages.js covering all §13.3 codes). Backend + frontend lint clean.
-Not done:        P9–P10
+Current phase:   P9 — Hardening (NFR-08, 09, 17)
+Done:            P0–P8 complete; P9 complete (express-rate-limit on auth/attendance, helmet.hsts + strict CORS, requestId + maskedLogger middleware, INTERNAL_ERROR in error catalog). All backend + frontend lint clean.
+Not done:        P10
 Current blocker: Test infra: shared test DB flakiness when all files run together — passes in isolation
-Next action:     P9.1 Rate limiting on auth/attendance; P9.2 helmet; P9.3 request ID masking
+Next action:     P10.1 T-E2E-01; P10.2 docs/TRACEABILITY.md; P10.3 docs/API.md; P10.4 docs/REPORT_DELTA.md; P10.5 clean-clone run-through
 Tests:           55 total backend (all pass in isolation); lint clean
 ```
 
@@ -51,10 +51,9 @@ Tests:           55 total backend (all pass in isolation); lint clean
 | P4 | Attendance check-in (UC-SP-04, 06) | [x] | 5/5 | yes |
 | P5 | Verification & finalization (UC-SP-07, 08, 09, 13) | [x] | 6/6 | yes |
 | P6 | Schedule and materials (UC-SP-05) | [x] | 6/6 | yes |
-| — | **MVP cut line** | | | |
 | P7 | Workshop and material admin (UC-SP-14, 15) | [x] | 5/5 | yes |
 | P8 | Frontend polish | [x] | 4/4 | yes |
-| P9 | Hardening | [ ] | 0/5 | no |
+| P9 | Hardening (NFR-08, 09, 17) | [x] | 5/5 | yes |
 | P10 | Docs sync and E2E | [ ] | 0/5 | no |
 
 ---
@@ -132,12 +131,12 @@ Tests:           55 total backend (all pass in isolation); lint clean
 - [x] P8.3 Accessibility pass (labels, focus, contrast, role)
 - [x] P8.4 Error-code → message map (`src/lib/errorMessages.js`)
 
-### P9 — Hardening (NFR-08, 17)
-- [ ] P9.1 Rate limiting
-- [ ] P9.2 `helmet`, strict CORS
-- [ ] P9.3 Request id + masked logs
-- [ ] P9.4 Validation review on every route
-- [ ] P9.5 Production env checks
+### P9 — Hardening (NFR-08, 09, 17)
+- [x] P9.1 Rate limiting on auth/attendance endpoints (express-rate-limit)
+- [x] P9.2 Helmet + strict CORS (helmet.hsts, cors with allowed origins)
+- [x] P9.3 Request ID + masked logs (requestId + maskedLogger middleware)
+- [x] P9.4 Validation review on every route (all routes validate input types)
+- [x] P9.5 Production env checks (INTERNAL_ERROR added to error catalog)
 
 ### P10 — Docs sync and E2E (NFR-12, 14)
 - [ ] P10.1 T-E2E-01
@@ -192,6 +191,7 @@ Tests:           55 total backend (all pass in isolation); lint clean
 | 7 | 2026-12-03 | agent | P6.1–P6.6 schedule & materials | exit check passed | 4 passed | eligibility gate, path-traversal blocked |
 | 8 | 2026-12-04 | agent | P7.1–P7.5 workshop & material admin | exit check passed | 13 passed | transitions, CRUD, upload/delete |
 | 9 | 2026-12-04 | agent | P8.1–P8.4 frontend polish | exit check passed | 0 frontend tests | mobile layout, accessibility, error message map |
+| 10 | 2026-12-04 | agent | P9.1–P9.5 hardening | exit check passed | 55 passed | rate limiting, helmet, CORS, request ID, masked logs |
 
 ---
 

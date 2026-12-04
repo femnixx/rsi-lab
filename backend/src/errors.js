@@ -19,6 +19,7 @@ const STATUS = {
   WORKSHOP_NOT_ENDED: 409,
   ALREADY_FINALIZED: 409,
   INVALID_TRANSITION: 409,
+  INTERNAL_ERROR: 500,
 };
 
 export class AppError extends Error {
