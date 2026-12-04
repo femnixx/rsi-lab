@@ -11,29 +11,30 @@ router.use(requireAuth, requireRole('admin'), resolveAdmin);
 
 const ctrl = new VerificationController(pool);
 
-// GET /api/verification/present-list?workshopId= — matched/unmatched split
-router.get('/present-list', async (req, res) => {
-  const workshopId = Number(req.query.workshopId);
+// GET /api/verification/:workshopId/present — matched/unmatched split
+router.get('/:workshopId/present', async (req, res) => {
+  const workshopId = Number(req.params.workshopId);
   if (!Number.isInteger(workshopId)) throw new AppError('VALIDATION_ERROR');
   const out = await ctrl.requestPresentList(workshopId);
   res.json(out);
 });
 
-// POST /api/verification/update-entry — {workshopId, nim, action:CORRECT|REMOVE}
-router.post('/update-entry', async (req, res) => {
-  const { workshopId, nim, action } = req.body ?? {};
-  if (!Number.isInteger(Number(workshopId))) throw new AppError('VALIDATION_ERROR');
+// POST /api/verification/:workshopId/entries — {nim, action:CORRECT|REMOVE}
+router.post('/:workshopId/entries', async (req, res) => {
+  const workshopId = Number(req.params.workshopId);
+  if (!Number.isInteger(workshopId)) throw new AppError('VALIDATION_ERROR');
+  const { nim, action } = req.body ?? {};
   if (!nim || !action) throw new AppError('VALIDATION_ERROR');
-  const out = await ctrl.updateEntry(nim, Number(workshopId), action);
+  const out = await ctrl.updateEntry(nim, workshopId, action);
   if (out.errorType) throw new AppError(out.errorType);
   res.json(out);
 });
 
-// POST /api/verification/finalize — {workshopId}
-router.post('/finalize', async (req, res) => {
-  const { workshopId } = req.body ?? {};
-  if (!Number.isInteger(Number(workshopId))) throw new AppError('VALIDATION_ERROR');
-  const out = await ctrl.finalizeAttendance(Number(workshopId), req.adminId);
+// POST /api/verification/:workshopId/finalize
+router.post('/:workshopId/finalize', async (req, res) => {
+  const workshopId = Number(req.params.workshopId);
+  if (!Number.isInteger(workshopId)) throw new AppError('VALIDATION_ERROR');
+  const out = await ctrl.finalizeAttendance(workshopId, req.adminId);
   res.json(out);
 });
 

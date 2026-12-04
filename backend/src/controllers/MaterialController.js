@@ -33,6 +33,10 @@ export class MaterialController {
   async uploadMaterial(workshopId, file, adminId) {
     const workshop = await this.workshop.getWorkshop(workshopId);
     if (workshop === null) throw new AppError('WORKSHOP_NOT_FOUND');
+    const maxBytes = (Number(config.maxUploadMb) ?? 20) * 1024 * 1024;
+    if (file.size > maxBytes) throw new AppError('VALIDATION_ERROR');
+    const allowed = ['application/pdf', 'image/png', 'image/jpeg', 'image/gif', 'text/plain'];
+    if (!allowed.includes(file.mimetype)) throw new AppError('VALIDATION_ERROR');
     return this.material.save({
       workshopId,
       title: file.originalname,

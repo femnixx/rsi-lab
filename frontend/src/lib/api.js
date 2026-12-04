@@ -56,15 +56,40 @@ export function getMyParticipation(token) {
 
 // Verification API functions (§16.4) — admin only
 export function getPresentList(workshopId, token) {
-  return apiFetch(`/api/verification/present-list?workshopId=${workshopId}`, { method: 'GET', token });
+  return apiFetch(`/api/verification/${workshopId}/present`, { method: 'GET', token });
 }
 
-export function updateEntry(body, token) {
-  return apiFetch('/api/verification/update-entry', { method: 'POST', token, body });
+export function updateEntry(workshopId, payload, token) {
+  return apiFetch(`/api/verification/${workshopId}/entries`, { method: 'POST', token, body: payload });
 }
 
-export function finalizeAttendance(body, token) {
-  return apiFetch('/api/verification/finalize', { method: 'POST', token, body });
+export function finalizeAttendance(workshopId, token) {
+  return apiFetch(`/api/verification/${workshopId}/finalize`, { method: 'POST', token, body: { workshopId } });
+}
+
+// Admin API functions (§16.4)
+export function createWorkshop(body, token) {
+  return apiFetch('/api/admin/workshops', { method: 'POST', token, body });
+}
+
+export function updateWorkshop(id, body, token) {
+  return apiFetch(`/api/admin/workshops/${id}`, { method: 'PATCH', token, body });
+}
+
+export function changeWorkshopStatus(id, status, token) {
+  return apiFetch(`/api/admin/workshops/${id}/status`, { method: 'PATCH', token, body: { status } });
+}
+
+export function getRoster(workshopId, token) {
+  return apiFetch(`/api/admin/workshops/${workshopId}/roster`, { method: 'GET', token });
+}
+
+export function uploadMaterial(workshopId, formData, token) {
+  return apiFetch(`/api/admin/workshops/${workshopId}/materials`, { method: 'POST', token, body: formData });
+}
+
+export function deleteMaterial(id, token) {
+  return apiFetch(`/api/admin/materials/${id}`, { method: 'DELETE', token });
 }
 
 // Materials API functions (§16.4)

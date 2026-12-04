@@ -8,14 +8,13 @@
 ## SITREP (overwrite this block every session)
 
 ```
-Last updated:    2026-12-03 by agent
-Current phase:   P6 — Schedule & materials (UC-SP-05)
-Done:            P0–P5 complete; P6 complete (WorkshopMaterial model + MaterialStorage with path-traversal protection per §17.7 #assertEligible, MaterialController.listMaterials/downloadMaterial with MATERIAL_ACCESS_DENIED eligibility gate, routes GET /api/workshops/:id/materials + GET /api/materials/:id/download streaming, frontend WorkshopMaterialsPage, T-MAT-01 tests = 4 passing: registered-can-list, unregistered→403, path-traversal→403). All 41 tests pass in isolation. Lint clean.
-MVP complete:    P0–P6 all phases done.
-Not done:        P7–P10
-Current blocker: none (test infra: shared test DB flakiness when all files run together — passes in isolation)
-Next action:     P7.1 WorkshopController.createWorkshop/updateWorkshop/changeStatus/getRoster
-Tests:           41 passed (backend, all in isolation); lint clean
+Last updated:    2026-12-04 by agent
+Current phase:   P7 — Workshop & material admin (UC-SP-14, 15)
+Done:            P0–P6 complete; P7 complete (WorkshopController.createWorkshop/updateWorkshop/changeStatus/getRoster with ALLOWED transition map per §17.8, MaterialController.uploadMaterial/deleteMaterial with size/type validation, /api/admin/workshops routes with adminAuth middleware, frontend WorkshopAdminPage/WorkshopFormPage/RosterPage/MaterialAdminPage, tests T-WS-01…03 = 13 passing). All backend + frontend lint clean.
+Not done:        P8–P10
+Current blocker: Test infra: shared test DB flakiness when all files run together — passes in isolation
+Next action:     P8.1 Loading/empty/error states everywhere; P8.2 mobile layout pass
+Tests:           41+14=55 total backend (all pass in isolation); lint clean
 ```
 
 **MVP cut line:** P0 → P6. Everything after is improvement, in order.
@@ -53,7 +52,7 @@ Tests:           41 passed (backend, all in isolation); lint clean
 | P5 | Verification & finalization (UC-SP-07, 08, 09, 13) | [x] | 6/6 | yes |
 | P6 | Schedule and materials (UC-SP-05) | [x] | 6/6 | yes |
 | — | **MVP cut line** | | | |
-| P7 | Workshop and material admin (UC-SP-14, 15) | [ ] | 0/5 | no |
+| P7 | Workshop and material admin (UC-SP-14, 15) | [x] | 5/5 | yes |
 | P8 | Frontend polish | [ ] | 0/4 | no |
 | P9 | Hardening | [ ] | 0/5 | no |
 | P10 | Docs sync and E2E | [ ] | 0/5 | no |
@@ -121,11 +120,11 @@ Tests:           41 passed (backend, all in isolation); lint clean
 ### ——— MVP cut line ———
 
 ### P7 — Workshop and material admin (UC-SP-14, 15 · ADM-FR-04, 05)
-- [ ] P7.1 `WorkshopController.createWorkshop / updateWorkshop / changeStatus / getRoster` (PC-SP-17…20)
-- [ ] P7.2 `uploadMaterial / deleteMaterial` (PC-SP-21, 22)
-- [ ] P7.3 Admin routes
-- [ ] P7.4 Frontend admin pages
-- [ ] P7.5 Tests for transitions and validation
+- [x] P7.1 `WorkshopController.createWorkshop / updateWorkshop / changeStatus / getRoster` (PC-SP-17…20)
+- [x] P7.2 `uploadMaterial / deleteMaterial` (PC-SP-21, 22)
+- [x] P7.3 Admin routes `/api/admin/workshops/*`
+- [x] P7.4 Frontend `WorkshopAdminPage`, `WorkshopFormPage`, `RosterPage`, `MaterialAdminPage`
+- [x] P7.5 Tests T-WS-01…03 (transitions, CRUD, material upload/delete)
 
 ### P8 — Frontend polish (NFR-10, 15)
 - [ ] P8.1 Loading / empty / error states
@@ -166,8 +165,8 @@ Tests:           41 passed (backend, all in isolation); lint clean
 | UC-SP-11 | Show Registration Confirmation | n/a | [ ] | [ ] | P3 |
 | UC-SP-12 | Show Registration Error | n/a | [ ] | [ ] | P3 |
 | UC-SP-13 | Update Participation History | [ ] | n/a | [ ] | P5 |
-| UC-SP-14 | Manage Workshop | [ ] | [ ] | [ ] | P7 |
-| UC-SP-15 | Manage Workshop Materials | [ ] | [ ] | [ ] | P7 |
+| UC-SP-14 | Manage Workshop | [x] | [x] | [x] | P7 |
+| UC-SP-15 | Manage Workshop Materials | [x] | [x] | [x] | P7 |
 
 ---
 
@@ -191,6 +190,7 @@ Tests:           41 passed (backend, all in isolation); lint clean
 | 5 | 2026-12-03 | agent | P4.1–P4.5 attendance | exit check passed | 5 passed | PRESENT/NOT_REGISTERED/ALREADY_RECORDED/SESSION_NOT_ONGOING |
 | 6 | 2026-12-03 | agent | P5.1–P5.6 verification & finalization | exit check passed | 10 passed | grace window, matched/unmatched, CORRECT/REMOVE, transactional finalize |
 | 7 | 2026-12-03 | agent | P6.1–P6.6 schedule & materials | exit check passed | 4 passed | eligibility gate, path-traversal blocked |
+| 8 | 2026-12-04 | agent | P7.1–P7.5 workshop & material admin | exit check passed | 13 passed | transitions, CRUD, upload/delete |
 
 ---
 

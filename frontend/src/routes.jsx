@@ -10,6 +10,10 @@ import AttendanceFormPage from './pages/AttendanceFormPage.jsx';
 import MyParticipationPage from './pages/MyParticipationPage.jsx';
 import AttendanceAdminPanel from './pages/AttendanceAdminPanel.jsx';
 import WorkshopMaterialsPage from './pages/WorkshopMaterialsPage.jsx';
+import WorkshopAdminPage from './pages/WorkshopAdminPage.jsx';
+import WorkshopFormPage from './pages/WorkshopFormPage.jsx';
+import RosterPage from './pages/RosterPage.jsx';
+import MaterialAdminPage from './pages/MaterialAdminPage.jsx';
 
 const router = createBrowserRouter([
   {
@@ -33,6 +37,11 @@ const router = createBrowserRouter([
         element: <RequireRole allowedRoles={['admin']} />,
         children: [
           { path: 'verify/:workshopId', element: <AttendanceAdminPanel /> },
+          { path: 'workshops', element: <WorkshopAdminPage /> },
+          { path: 'workshops/create', element: <WorkshopFormPage /> },
+          { path: 'workshops/:id/edit', element: <WorkshopFormPage /> },
+          { path: 'workshops/:id/roster', element: <RosterPage /> },
+          { path: 'workshops/:id/materials', element: <MaterialAdminPage /> },
         ],
       },
     ],

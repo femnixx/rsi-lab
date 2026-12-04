@@ -5,10 +5,11 @@ export default defineConfig({
     environment: 'node',
     include: ['test/**/*.test.js'],
     setupFiles: ['./vitest.setup.js'],
-    pool: 'threads',
+    pool: 'forks',
     poolOptions: {
-      threads: {
+      forks: {
         maxPoolSize: 1,
+        minPoolSize: 1,
       },
     },
     sequence: {
