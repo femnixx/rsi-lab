@@ -50,10 +50,10 @@ echo "📦 Installing backend dependencies..."
 (cd "$BACKEND_DIR" && npm install)
 
 echo "🗄️  Running migrations..."
-(cd "$BACKEND_DIR" && npm run migrate)
+(cd "$PROJECT_ROOT" && npm run migrate)
 
 echo "🌱 Seeding database..."
-(cd "$BACKEND_DIR" && npm run seed)
+(cd "$PROJECT_ROOT" && npm run seed)
 
 echo "🚀 Starting backend on http://localhost:4000..."
 (cd "$BACKEND_DIR" && npm run dev > /tmp/sikom-backend.log 2>&1 &)
