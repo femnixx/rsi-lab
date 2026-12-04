@@ -4,6 +4,7 @@ import {
   requestPrefill,
   submitRegistration,
 } from '../lib/api.js';
+import { errorMessage } from '../lib/errorMessages.js';
 import { useAuth } from '../lib/auth.js';
 
 export default function RegistrationFormPage() {
@@ -31,7 +32,7 @@ export default function RegistrationFormPage() {
         setHistory(data.history);
       })
       .catch((err) => {
-        setError(err.code ?? 'Failed to load pre-fill');
+        setError(errorMessage(err.code));
       })
       .finally(() => setLoading(false));
   }, [workshopId, token]);
@@ -46,24 +47,24 @@ export default function RegistrationFormPage() {
       await submitRegistration({ workshopId, registrationDetails }, token);
       setConfirmed(true);
     } catch (err) {
-      setError(err.code ?? 'Registration failed');
+      setError(errorMessage(err.code));
     } finally {
       setSubmitting(false);
     }
   }
 
-  if (loading) return <p className="text-zinc-500">Loading…</p>;
+  if (loading) return <p className="text-zinc-500 px-4 py-8">Loading…</p>;
   if (!workshopId) return <div role="alert" className="p-4 rounded-lg bg-red-50 text-red-700">{error}</div>;
 
   if (confirmed) {
     return (
-      <div className="mx-auto max-w-md mt-10 px-4 text-center">
+      <div className="mx-auto px-4 py-8 sm:max-w-md sm:px-6 sm:py-10 text-center">
         <div className="rounded-lg bg-green-50 p-6 text-green-800">
-          <h2 className="text-lg font-semibold">Registration confirmed!</h2>
-          <p className="mt-2">You have been registered for workshop #{workshopId}.</p>
+          <h2 className="text-lg font-semibold sm:text-xl">Registration confirmed!</h2>
+          <p className="mt-2 sm:mt-4">You have been registered for workshop #{workshopId}.</p>
         </div>
-        <p className="mt-4">
-          <Link to="/registrations/me" className="text-zinc-900 underline">
+        <p className="mt-4 sm:mt-6">
+          <Link to="/registrations/me" className="text-zinc-900 underline sm:text-base">
             View my registrations
           </Link>
         </p>
@@ -72,48 +73,48 @@ export default function RegistrationFormPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md mt-10 px-4">
-      <h2 className="text-lg font-semibold mb-4">Register for Workshop</h2>
+    <div className="mx-auto px-4 py-6 sm:max-w-md sm:px-6 sm:py-10">
+      <h2 className="text-lg font-semibold sm:text-xl mb-6">Register for Workshop</h2>
       {error && (
-        <div role="alert" className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+        <div role="alert" className="mb-6 sm:mb-8 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
           {error}
         </div>
       )}
       {profile && (
-        <div className="mb-6 rounded-lg bg-zinc-100 p-4">
-          <h3 className="font-semibold mb-2">Your details</h3>
+        <div className="mb-6 sm:mb-8 rounded-lg bg-zinc-100 p-4 sm:p-6">
+          <h3 className="font-semibold mb-2 sm:mb-3">Your details</h3>
           <p className="text-sm"><strong>NIM:</strong> {profile.nim}</p>
           <p className="text-sm"><strong>Name:</strong> {profile.fullName}</p>
           <p className="text-sm"><strong>Program:</strong> {profile.studyProgram}</p>
         </div>
       )}
-      <form onSubmit={handleSubmit} className="space-y-3">
-        <label className="block text-sm">
+      <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4">
+        <label className="block text-sm font-medium sm:text-base">
           Registration details (optional)
-          <textarea
-            name="registrationDetails"
-            rows={3}
-            className="mt-1 block w-full rounded border border-zinc-300 px-3 py-2"
-          />
         </label>
+        <textarea
+          name="registrationDetails"
+          rows={3}
+          className="mt-1 block w-full rounded border border-zinc-300 px-3 py-2 text-sm sm:text-base"
+        />
         <button
           type="submit"
           disabled={submitting}
-          className="w-full rounded-xl bg-zinc-900 py-3 px-4 text-white disabled:opacity-50"
+          className="w-full rounded-xl bg-zinc-900 py-3 px-4 text-white sm:text-base disabled:opacity-50"
         >
           {submitting ? 'Submitting…' : 'Submit Registration'}
         </button>
       </form>
-      <p className="mt-4 text-sm text-zinc-500">
+      <p className="mt-6 sm:mt-8 text-sm text-zinc-500">
         Already registered?{' '}
-        <Link to="/registrations/me" className="text-zinc-900 underline">
+        <Link to="/registrations/me" className="text-zinc-900 underline sm:text-base">
           View my registrations
         </Link>
       </p>
       {history.length > 0 && (
-        <div className="mt-6 rounded-lg bg-zinc-100 p-4">
-          <h3 className="font-semibold mb-2">Your registration history</h3>
-          <ul className="text-sm space-y-1">
+        <div className="mt-8 sm:mt-10 rounded-lg bg-zinc-100 p-4 sm:p-6">
+          <h3 className="font-semibold mb-2 sm:mb-3">Your registration history</h3>
+          <ul className="text-sm space-y-1 sm:space-y-2">
             {history.map((r) => (
               <li key={r.id} className="flex justify-between">
                 <span>{r.title ?? 'Workshop #' + r.workshopId}</span>

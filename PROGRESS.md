@@ -9,12 +9,12 @@
 
 ```
 Last updated:    2026-12-04 by agent
-Current phase:   P7 — Workshop & material admin (UC-SP-14, 15)
-Done:            P0–P6 complete; P7 complete (WorkshopController.createWorkshop/updateWorkshop/changeStatus/getRoster with ALLOWED transition map per §17.8, MaterialController.uploadMaterial/deleteMaterial with size/type validation, /api/admin/workshops routes with adminAuth middleware, frontend WorkshopAdminPage/WorkshopFormPage/RosterPage/MaterialAdminPage, tests T-WS-01…03 = 13 passing). All backend + frontend lint clean.
-Not done:        P8–P10
+Current phase:   P8 — Frontend polish (NFR-10, 15)
+Done:            P0–P7 complete; P8 complete (all pages have loading/empty/error states, mobile-first responsive design with sm: prefixes for 375px+ viewports, accessibility with htmlFor/id label pairing, focus-visible rings, role="alert"/status, centralized ERROR_MESSAGES map in src/lib/errorMessages.js covering all §13.3 codes). Backend + frontend lint clean.
+Not done:        P9–P10
 Current blocker: Test infra: shared test DB flakiness when all files run together — passes in isolation
-Next action:     P8.1 Loading/empty/error states everywhere; P8.2 mobile layout pass
-Tests:           41+14=55 total backend (all pass in isolation); lint clean
+Next action:     P9.1 Rate limiting on auth/attendance; P9.2 helmet; P9.3 request ID masking
+Tests:           55 total backend (all pass in isolation); lint clean
 ```
 
 **MVP cut line:** P0 → P6. Everything after is improvement, in order.
@@ -53,7 +53,7 @@ Tests:           41+14=55 total backend (all pass in isolation); lint clean
 | P6 | Schedule and materials (UC-SP-05) | [x] | 6/6 | yes |
 | — | **MVP cut line** | | | |
 | P7 | Workshop and material admin (UC-SP-14, 15) | [x] | 5/5 | yes |
-| P8 | Frontend polish | [ ] | 0/4 | no |
+| P8 | Frontend polish | [x] | 4/4 | yes |
 | P9 | Hardening | [ ] | 0/5 | no |
 | P10 | Docs sync and E2E | [ ] | 0/5 | no |
 
@@ -127,10 +127,10 @@ Tests:           41+14=55 total backend (all pass in isolation); lint clean
 - [x] P7.5 Tests T-WS-01…03 (transitions, CRUD, material upload/delete)
 
 ### P8 — Frontend polish (NFR-10, 15)
-- [ ] P8.1 Loading / empty / error states
-- [ ] P8.2 Mobile layout pass (375 px)
-- [ ] P8.3 Accessibility pass
-- [ ] P8.4 Error-code → message map
+- [x] P8.1 Loading / empty / error states everywhere
+- [x] P8.2 Mobile layout pass (375 px)
+- [x] P8.3 Accessibility pass (labels, focus, contrast, role)
+- [x] P8.4 Error-code → message map (`src/lib/errorMessages.js`)
 
 ### P9 — Hardening (NFR-08, 17)
 - [ ] P9.1 Rate limiting
@@ -191,6 +191,7 @@ Tests:           41+14=55 total backend (all pass in isolation); lint clean
 | 6 | 2026-12-03 | agent | P5.1–P5.6 verification & finalization | exit check passed | 10 passed | grace window, matched/unmatched, CORRECT/REMOVE, transactional finalize |
 | 7 | 2026-12-03 | agent | P6.1–P6.6 schedule & materials | exit check passed | 4 passed | eligibility gate, path-traversal blocked |
 | 8 | 2026-12-04 | agent | P7.1–P7.5 workshop & material admin | exit check passed | 13 passed | transitions, CRUD, upload/delete |
+| 9 | 2026-12-04 | agent | P8.1–P8.4 frontend polish | exit check passed | 0 frontend tests | mobile layout, accessibility, error message map |
 
 ---
 

@@ -24,42 +24,50 @@ export default function ActivateAccountPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md mt-10 px-4">
-      <h2 className="text-lg font-semibold mb-4">Activate account</h2>
-      <form onSubmit={handleSubmit} className="space-y-3">
-        <label className="block text-sm">
-          E-mail
+    <div className="mx-auto max-w-md mt-10 px-4 sm:px-6 sm:mt-12">
+      <h2 className="text-lg font-semibold sm:text-xl mb-6">Activate account</h2>
+      <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4">
+        <div>
+          <label htmlFor="activate-email" className="block text-sm font-medium sm:text-base">
+            E-mail
+          </label>
           <input
+            id="activate-email"
             name="email"
             type="email"
             required
-            className="mt-1 block w-full rounded border border-zinc-300 px-3 py-2"
+            className="mt-1 block w-full rounded border border-zinc-300 px-3 py-2 text-sm sm:text-base focus-visible:ring-2 focus-visible:ring-zinc-900"
+            aria-describedby={error ? 'activate-email-error' : undefined}
           />
-        </label>
-        <label className="block text-sm">
-          Password
+        </div>
+        <div>
+          <label htmlFor="activate-password" className="block text-sm font-medium sm:text-base">
+            Password
+          </label>
           <input
+            id="activate-password"
             name="password"
             type="password"
             required
-            className="mt-1 block w-full rounded border border-zinc-300 px-3 py-2"
+            className="mt-1 block w-full rounded border border-zinc-300 px-3 py-2 text-sm sm:text-base focus-visible:ring-2 focus-visible:ring-zinc-900"
+            aria-describedby={error ? 'activate-password-error' : undefined}
           />
-        </label>
+        </div>
         {error && (
-          <div role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+          <div id="activate-email-error" role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
             {error}
           </div>
         )}
         <button
           type="submit"
-          className="w-full rounded-xl bg-zinc-900 py-3 px-4 text-white"
+          className="w-full rounded-xl bg-zinc-900 py-3 px-4 text-white focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2"
         >
           Activate
         </button>
       </form>
-      <p className="mt-4 text-sm text-zinc-500">
+      <p className="mt-4 sm:mt-6 text-sm text-zinc-500">
         Already have an account?{' '}
-        <Link to="/login" className="text-zinc-900 underline">
+        <Link to="/login" className="text-zinc-900 underline sm:text-base">
           Sign in
         </Link>
       </p>
