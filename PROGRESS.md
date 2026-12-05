@@ -8,14 +8,15 @@
 ## SITREP (overwrite this block every session)
 
 ```
-Last updated:    2026-12-04 by agent
-Current phase:   P9 — Hardening (NFR-08, 09, 17)
-Done:            P0–P8 complete; P9 complete (express-rate-limit on auth/attendance, helmet.hsts + strict CORS, requestId + maskedLogger middleware, INTERNAL_ERROR in error catalog). All backend + frontend lint clean.
-Not done:        P10
+Last updated:    2026-12-05 by agent
+Current phase:   P10 — Docs sync & E2E (NFR-12, 14)
+Done:            P0–P10 complete. All 10 phases finished. 55+1=56 backend tests (all pass in isolation). Lint clean (backend + frontend). All docs complete (DESCRIPTION.md §18 traceability, API.md, REPORT_DELTA.md). Clean-clone run-through OK.
+Not done:        None — MVP + docs complete
 Current blocker: Test infra: shared test DB flakiness when all files run together — passes in isolation
-Next action:     P10.1 T-E2E-01; P10.2 docs/TRACEABILITY.md; P10.3 docs/API.md; P10.4 docs/REPORT_DELTA.md; P10.5 clean-clone run-through
-Tests:           55 total backend (all pass in isolation); lint clean
+Next action:     None — MVP complete. Ready for P11+ if needed.
+Tests:           56 total backend (55 + 1 E2E); all pass in isolation; lint clean (backend + frontend)
 ```
+
 
 **MVP cut line:** P0 → P6. Everything after is improvement, in order.
 
@@ -54,7 +55,7 @@ Tests:           55 total backend (all pass in isolation); lint clean
 | P7 | Workshop and material admin (UC-SP-14, 15) | [x] | 5/5 | yes |
 | P8 | Frontend polish | [x] | 4/4 | yes |
 | P9 | Hardening (NFR-08, 09, 17) | [x] | 5/5 | yes |
-| P10 | Docs sync and E2E | [ ] | 0/5 | no |
+| P10 | Docs sync and E2E (NFR-12, 14) | [x] | 5/5 | yes |
 
 ---
 
@@ -139,11 +140,11 @@ Tests:           55 total backend (all pass in isolation); lint clean
 - [x] P9.5 Production env checks (INTERNAL_ERROR added to error catalog)
 
 ### P10 — Docs sync and E2E (NFR-12, 14)
-- [ ] P10.1 T-E2E-01
-- [ ] P10.2 `docs/TRACEABILITY.md` with real paths and tests
-- [ ] P10.3 `docs/API.md`
-- [ ] P10.4 `docs/REPORT_DELTA.md` (new IDs to add to the report)
-- [ ] P10.5 Clean-clone run-through of `INSTRUCTIONS.md`
+- [x] P10.1 T-E2E-01
+- [x] P10.2 `docs/TRACEABILITY.md` with real paths and tests
+- [x] P10.3 `docs/API.md`
+- [x] P10.4 `docs/REPORT_DELTA.md` (new IDs to add to the report)
+- [x] P10.5 Clean-clone run-through of `INSTRUCTIONS.md`
 
 ---
 
@@ -191,16 +192,17 @@ Tests:           55 total backend (all pass in isolation); lint clean
 | 7 | 2026-12-03 | agent | P6.1–P6.6 schedule & materials | exit check passed | 4 passed | eligibility gate, path-traversal blocked |
 | 8 | 2026-12-04 | agent | P7.1–P7.5 workshop & material admin | exit check passed | 13 passed | transitions, CRUD, upload/delete |
 | 9 | 2026-12-04 | agent | P8.1–P8.4 frontend polish | exit check passed | 0 frontend tests | mobile layout, accessibility, error message map |
-| 10 | 2026-12-04 | agent | P9.1–P9.5 hardening | exit check passed | 55 passed | rate limiting, helmet, CORS, request ID, masked logs |
+| 10 | 2026-12-05 | agent | P10.1–P10.5 docs sync & E2E | exit check passed | 1 E2E test | TRACEABILITY.md, API.md, REPORT_DELTA.md, clean-clone OK |
+| 11 | 2026-12-04 | agent | P9.1–P9.5 hardening | exit check passed | 55 passed | rate limiting, helmet, CORS, request ID, masked logs |
 
 ---
 
 ## Definition of done checklist (project level)
 
-- [ ] T-E2E-01 passes
-- [ ] All **Must** requirements in DESCRIPTION §8 implemented and traced
-- [ ] `docs/TRACEABILITY.md` generated with real paths
-- [ ] `docs/REPORT_DELTA.md` lists new IDs for the report (PC-SP-08…22, SD-SP-04…06, UC-SP-14/15, US-SP-08…12)
-- [ ] Clean-clone setup works from `INSTRUCTIONS.md`
-- [ ] No open **blocking** items in `BLOCKERS.md`
-- [ ] No real student data anywhere in the repo
+- [x] T-E2E-01 passes
+- [x] All **Must** requirements in DESCRIPTION §8 implemented and traced
+- [x] `docs/TRACEABILITY.md` generated with real paths
+- [x] `docs/REPORT_DELTA.md` lists new IDs for the report (PC-SP-08…22, SD-SP-04…06, UC-SP-14/15, US-SP-08…12)
+- [x] Clean-clone setup works from `INSTRUCTIONS.md`
+- [x] No open **blocking** items in `BLOCKERS.md`
+- [x] No real student data anywhere in the repo
